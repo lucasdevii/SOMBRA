@@ -1,45 +1,56 @@
 [gd_scene format=3 uid="uid://q84pkr3ks2x7"]
 
 [ext_resource type="Script" uid="uid://fh0r634eyn5j" path="res://Scripts/Player/Player.gd" id="1_jp0d8"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f1574"]
-radius = 21.0
-height = 88.0
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_f1574"]
+[ext_resource type="Texture2D" uid="uid://b8ujju38lgs7d" path="res://Sprites/Characters/Player/Prota 1 frame idle.png" id="2_s3lxa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1574"]
 size = Vector2(1182.5, 51)
 
 [sub_resource type="QuadMesh" id="QuadMesh_texfu"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1o454"]
+size = Vector2(35, 105)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f1574"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s3lxa")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 1.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=1132326129]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1699464270]
-script = ExtResource("1_jp0d8")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1774002337]
-position = Vector2(158, 428)
-shape = SubResource("CapsuleShape2D_f1574")
-debug_color = Color(1, 1, 1, 0.41960785)
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1533670298]
-position = Vector2(156.84, 313.47)
-zoom = Vector2(0.975, 0.975)
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="CharacterBody2D" unique_id=810478470]
-position = Vector2(158.00002, 428)
-scale = Vector2(41.687485, 43.999996)
-mesh = SubResource("CapsuleMesh_f1574")
-
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1471680037]
+position = Vector2(198, 423.6)
+scale = Vector2(3.055, 2.225)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=153618188]
-position = Vector2(584.75, 626)
 shape = SubResource("RectangleShape2D_f1574")
 debug_color = Color(0, 0.6, 0.69803923, 0.11372549)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D" unique_id=1302966187]
-position = Vector2(584.50006, 626.5)
 scale = Vector2(1183, 51.00002)
 mesh = SubResource("QuadMesh_texfu")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1699464270]
+position = Vector2(0, 312.175)
+script = ExtResource("1_jp0d8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1774002337]
+position = Vector2(1.5, -0.5)
+shape = SubResource("RectangleShape2D_1o454")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1533670298]
+offset = Vector2(0, -150)
+zoom = Vector2(1.09, 1.09)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=608917609]
+sprite_frames = SubResource("SpriteFrames_f1574")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.7398474
