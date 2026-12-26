@@ -1,4 +1,6 @@
-extends CharacterBody2D
+extends CharacterBody2D;
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D;
 
 @export var speed: int = 130;
 @export var jump_force: int = -300;
@@ -14,6 +16,11 @@ func _physics_process(delta: float) -> void:
 		
 	# Movimentação horizontal
 	var direction := Input.get_axis("ui_left", "ui_right");
+	
+	if direction < 0:
+		sprite.flip_h = true;
+	elif direction > 0:
+		sprite.flip_h = false;
 	
 	# Corrida
 	if Input.is_action_pressed("move_run"):

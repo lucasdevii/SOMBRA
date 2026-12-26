@@ -37,13 +37,13 @@ scale = Vector2(1183, 51.00002)
 mesh = SubResource("QuadMesh_texfu")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1699464270]
-position = Vector2(0, 312.175)
+position = Vector2(0, 313.295)
 script = ExtResource("1_jp0d8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1774002337]
-position = Vector2(1.5, -0.5)
+position = Vector2(-1.425, -0.5)
 shape = SubResource("RectangleShape2D_1o454")
-debug_color = Color(1, 1, 1, 0.41960785)
+debug_color = Color(0.81960785, 0.73333335, 1, 0.18039216)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1533670298]
 offset = Vector2(0, -150)
@@ -53,4 +53,4 @@ zoom = Vector2(1.09, 1.09)
 sprite_frames = SubResource("SpriteFrames_f1574")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.7398474
+frame_progress = 0.15906492
