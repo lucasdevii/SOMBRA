@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 	if not _is_controlled():
 		velocity.x = 0
 		visible = false
+		_play_animation(&"Idle")
 		move_and_slide()
 		return
 		
@@ -23,6 +24,7 @@ func _physics_process(delta: float) -> void:
 	_handle_jump()
 	_handle_movement()
 	_handle_sprite_direction()
+	_handle_animation()
 
 	move_and_slide()
 
@@ -52,3 +54,20 @@ func _handle_sprite_direction() -> void:
 	if direction != 0:
 		facing_direction = int(sign(direction))
 		sprite.flip_h = facing_direction < 0
+
+func _handle_animation() -> void:
+	var direction := Input.get_axis("ui_left", "ui_right")
+	if direction != 0:
+		_play_animation(&"Walk")
+		sprite.speed_scale = 1.6 if Input.is_action_pressed("move_run") else 1.0
+	else:
+		_play_animation(&"Idle")
+		sprite.speed_scale = 1.0
+
+
+func _play_animation(animation_name: StringName) -> void:
+	# O sheet de andar da sombra tem resolucao menor que o sprite idle,
+	# entao a escala muda junto com a animacao para manter o tamanho na tela.
+	sprite.scale = Vector2(0.541, 0.541) if animation_name == &"Walk" else Vector2(0.088, 0.088)
+	if sprite.animation != animation_name:
+		sprite.play(animation_name)
