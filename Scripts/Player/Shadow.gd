@@ -68,6 +68,6 @@ func _handle_animation() -> void:
 func _play_animation(animation_name: StringName) -> void:
 	# O sheet de andar da sombra tem resolucao menor que o sprite idle,
 	# entao a escala muda junto com a animacao para manter o tamanho na tela.
-	sprite.scale = Vector2(0.541, 0.541) if animation_name == &"Walk" else Vector2(0.088, 0.088)
+	sprite.scale = Vector2(0.503, 0.503) if animation_name == &"Walk" else Vector2(0.088, 0.088)
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
