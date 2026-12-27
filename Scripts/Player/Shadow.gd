@@ -14,8 +14,11 @@ func _physics_process(delta: float) -> void:
 
 	if not _is_controlled():
 		velocity.x = 0
+		visible = false
 		move_and_slide()
 		return
+		
+	else: visible = true
 
 	_handle_jump()
 	_handle_movement()

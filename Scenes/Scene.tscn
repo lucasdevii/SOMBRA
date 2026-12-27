@@ -60,9 +60,11 @@ mesh = SubResource("QuadMesh_texfu")
 [node name="GlobalState" type="Node2D" parent="." unique_id=1141581996]
 script = ExtResource("1_v3fvj")
 
-[node name="PlayablesCharacters" type="Node2D" parent="." unique_id=1587545588]
+[node name="PlayablesCharacters" type="Node2D" parent="." unique_id=1587545588 node_paths=PackedStringArray("boy_character", "shadow_character")]
 position = Vector2(0, 313.295)
 script = ExtResource("2_qswnl")
+boy_character = NodePath("BoyCharacter")
+shadow_character = NodePath("ShadowCharacter2D")
 
 [node name="BoyCharacter" type="CharacterBody2D" parent="PlayablesCharacters" unique_id=1699464270]
 script = ExtResource("1_jp0d8")

@@ -10,7 +10,6 @@ extends CharacterBody2D
 
 var facing_direction: int = 1
 
-
 func _physics_process(delta: float) -> void:
 	Global.apply_gravity(self, delta)
 
