@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8ujju38lgs7d"
-path="res://.godot/imported/Prota 1 frame idle.png-7f803a450f2e515a83a08610f5c414a8.ctex"
+path="res://.godot/imported/Prota 1 frame idle.png-0adc5cc7786164fbfd73e8660e9fcac3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Player/Prota 1 frame idle.png"
-dest_files=["res://.godot/imported/Prota 1 frame idle.png-7f803a450f2e515a83a08610f5c414a8.ctex"]
+source_file="res://Sprites/Characters/Player/Boy/Prota 1 frame idle.png"
+dest_files=["res://.godot/imported/Prota 1 frame idle.png-0adc5cc7786164fbfd73e8660e9fcac3.ctex"]
 
 [params]
 
