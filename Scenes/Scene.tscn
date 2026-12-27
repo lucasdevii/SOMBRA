@@ -199,6 +199,7 @@ boy_character = NodePath("BoyCharacter")
 shadow_character = NodePath("ShadowCharacter2D")
 
 [node name="BoyCharacter" type="CharacterBody2D" parent="PlayablesCharacters" unique_id=1699464270]
+collision_layer = 2
 script = ExtResource("1_jp0d8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayablesCharacters/BoyCharacter" unique_id=1774002337]
@@ -217,6 +218,7 @@ animation = &"Idle"
 autoplay = "Idle"
 
 [node name="ShadowCharacter2D" type="CharacterBody2D" parent="PlayablesCharacters" unique_id=1543672266]
+collision_layer = 2
 position = Vector2(39.125, 0)
 script = ExtResource("4_qswnl")
 
