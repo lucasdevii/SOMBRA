@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr6had3q6hb5r"
-path="res://.godot/imported/Espectro Sombrio em Pixel Art.png-1746f371a48b1d10ac323913eaf6764f.ctex"
+uid="uid://cf3y28j33u5fj"
+path="res://.godot/imported/Silhueta Sombria de Olhos Brilhantes (1).png-a85aa5148f8c61c008eb7cccd7ff11ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Player/Espectro Sombrio em Pixel Art.png"
-dest_files=["res://.godot/imported/Espectro Sombrio em Pixel Art.png-1746f371a48b1d10ac323913eaf6764f.ctex"]
+source_file="res://Sprites/Characters/Player/Sombra/Silhueta Sombria de Olhos Brilhantes (1).png"
+dest_files=["res://.godot/imported/Silhueta Sombria de Olhos Brilhantes (1).png-a85aa5148f8c61c008eb7cccd7ff11ff.ctex"]
 
 [params]
 
