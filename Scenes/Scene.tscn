@@ -207,6 +207,7 @@ shape = SubResource("RectangleShape2D_1o454")
 debug_color = Color(0.81960785, 0.73333335, 1, 0.18039216)
 
 [node name="Camera2D" type="Camera2D" parent="PlayablesCharacters/BoyCharacter" unique_id=1533670298]
+enabled = false
 offset = Vector2(0, -150)
 zoom = Vector2(1.09, 1.09)
 
@@ -231,5 +232,9 @@ sprite_frames = SubResource("SpriteFrames_ie5d1")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1867738959]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1867738959 node_paths=PackedStringArray("shadow_character", "boy_character")]
+offset = Vector2(0, -150)
+zoom = Vector2(1.09, 1.09)
 script = ExtResource("1_1o454")
+shadow_character = NodePath("../PlayablesCharacters/ShadowCharacter2D")
+boy_character = NodePath("../PlayablesCharacters/BoyCharacter")
