@@ -66,5 +66,13 @@ func _handle_animation() -> void:
 
 
 func _play_animation(animation_name: StringName) -> void:
+	# TEMPORARIO: o sheet de Walk esta numa resolucao bem maior que o sprite
+	# Idle, entao a escala diminui durante o Walk para a sombra nao crescer
+	# ao andar. Remover isto quando os sprites forem padronizados na mesma
+	# resolucao (ai Idle e Walk voltam a usar uma escala so).
+	if animation_name == &"Walk":
+		sprite.scale = Vector2(0.187, 0.187)
+	else:
+		sprite.scale = Vector2(0.447, 0.444)
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
