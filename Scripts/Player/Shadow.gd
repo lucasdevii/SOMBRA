@@ -31,7 +31,8 @@ func _physics_process(delta: float) -> void:
 
 	visible = true
 
-	_handle_sprite_direction()
+	if not is_dashing:
+		_handle_sprite_direction()
 
 	if is_dashing:
 		_process_dash(delta)
@@ -76,6 +77,9 @@ func _handle_dash() -> void:
 			dash_direction * dash_speed,
 			0
 		)
+
+		sprite.flip_h = dash_direction < 0
+		_play_animation(&"Dash")
 	
 func _process_dash(delta: float) -> void:
 	dash_timer -= delta
@@ -109,6 +113,9 @@ func _play_animation(animation_name: StringName) -> void:
 	# resolucao (ai Idle e Walk voltam a usar uma escala so).
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
+	elif animation_name == &"Dash":
+		# TEMPORARIO: idem ao Walk, frames do Dash sao maiores que o Idle.
+		sprite.scale = Vector2(0.284, 0.284)
 	else:
 		sprite.scale = Vector2(0.444, 0.444)
 	if sprite.animation != animation_name:
