@@ -3,11 +3,21 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D2
 
 @export_category("Movement")
+@export_category("Dash")
+
+@export var dash_speed: float = 450.0
+@export var dash_duration: float = 0.2
+
+var dash_direction: int = 1
+var is_dashing := false
+var dash_timer := 0.0
+
 @export var speed: int = 130
 @export var jump_force: int = -300
 @export var sprint_add: int = 130
 
 var facing_direction: int = 1
+
 
 func _physics_process(delta: float) -> void:
 	Global.apply_gravity(self, delta)
@@ -18,15 +28,23 @@ func _physics_process(delta: float) -> void:
 		_play_animation(&"Idle")
 		move_and_slide()
 		return
-		
-	else: visible = true
 
-	_handle_jump()
-	_handle_movement()
+	visible = true
+
 	_handle_sprite_direction()
-	_handle_animation()
+
+	if is_dashing:
+		_process_dash(delta)
+	else:
+		_handle_jump()
+		_handle_movement()
+		_handle_dash()
+
+	if not is_dashing:
+		_handle_animation()
 
 	move_and_slide()
+
 
 
 func _is_controlled() -> bool:
@@ -47,7 +65,26 @@ func _handle_movement() -> void:
 
 	velocity.x = direction * current_speed
 
+func _handle_dash() -> void:
+	if Input.is_action_just_pressed("move_dash"):
+		is_dashing = true
+		dash_timer = dash_duration
 
+		dash_direction = facing_direction
+
+		velocity = Vector2(
+			dash_direction * dash_speed,
+			0
+		)
+	
+func _process_dash(delta: float) -> void:
+	dash_timer -= delta
+
+	velocity.x = dash_direction * dash_speed
+
+	if dash_timer <= 0:
+		is_dashing = false
+		
 func _handle_sprite_direction() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 

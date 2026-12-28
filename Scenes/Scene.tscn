@@ -7,8 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://b8ujju38lgs7d" path="res://Sprites/Characters/Player/Boy/Prota 1 frame idle.png" id="2_s3lxa"]
 [ext_resource type="Script" uid="uid://co65f70aqqf6h" path="res://Scripts/Player/Shadow.gd" id="4_qswnl"]
 [ext_resource type="Texture2D" uid="uid://drl03if1nthe1" path="res://Sprites/Characters/Player/Sombra/Silhueta_Sombria_de_Olhos_Brilhantes_(1)-transformed.png" id="6_khr67"]
+[ext_resource type="Texture2D" uid="uid://bx7owegyeojxw" path="res://Sprites/Characters/Player/Sombra/Dash/dash 1.png" id="6_v5su0"]
+[ext_resource type="Texture2D" uid="uid://c42lyswq8ysnx" path="res://Sprites/Characters/Player/Sombra/Dash/dash 2.png" id="7_g8qr1"]
 [ext_resource type="Texture2D" uid="uid://cmtbbc5kq4atl" path="res://Sprites/Characters/Player/Sombra/Walk/andado 1.png" id="7_tn73o"]
 [ext_resource type="Texture2D" uid="uid://e315s02pjbn3" path="res://Sprites/Characters/Player/Sombra/Walk/andando 2.png" id="8_347al"]
+[ext_resource type="Texture2D" uid="uid://ceqogmgfrvcqe" path="res://Sprites/Characters/Player/Sombra/Dash/dash 3.png" id="8_i4o5d"]
+[ext_resource type="Texture2D" uid="uid://c1eegkymvvj1i" path="res://Sprites/Characters/Player/Sombra/Dash/dash 4.png" id="9_xv20y"]
 [ext_resource type="Texture2D" uid="uid://d38suw4rbfebf" path="res://Sprites/Characters/Player/Sombra/Walk/andando 3.png" id="9_xxbjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1574"]
@@ -17,7 +21,7 @@ size = Vector2(1182.5, 51)
 [sub_resource type="QuadMesh" id="QuadMesh_texfu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1o454"]
-size = Vector2(36.800003, 105)
+size = Vector2(36.800003, 103.29501)
 
 [sub_resource type="Image" id="Image_s7xl2"]
 data = {
@@ -76,10 +80,27 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ie5d1"]
-size = Vector2(33, 103)
+size = Vector2(33, 102)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ie5d1"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_v5su0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g8qr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_i4o5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_xv20y")
+}],
+"loop": 1,
+"name": &"Dash",
+"speed": 4.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("6_khr67")
@@ -133,13 +154,14 @@ collision_layer = 2
 script = ExtResource("1_jp0d8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayablesCharacters/BoyCharacter" unique_id=1774002337]
-position = Vector2(-1.425, -0.5)
+position = Vector2(-1.425, 0.35250854)
 shape = SubResource("RectangleShape2D_1o454")
 debug_color = Color(0.81960785, 0.73333335, 1, 0.18039216)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayablesCharacters/BoyCharacter" unique_id=463147356]
+position = Vector2(0, 0.825)
 sprite_frames = SubResource("SpriteFrames_f1574")
-animation = &"Walk"
+animation = &"Idle"
 autoplay = "Idle"
 
 [node name="ShadowCharacter2D" type="CharacterBody2D" parent="PlayablesCharacters" unique_id=1543672266]
@@ -148,7 +170,7 @@ collision_layer = 2
 script = ExtResource("4_qswnl")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="PlayablesCharacters/ShadowCharacter2D" unique_id=496260730]
-position = Vector2(0.375, -0.7950134)
+position = Vector2(0.375, -0.29501343)
 shape = SubResource("RectangleShape2D_ie5d1")
 debug_color = Color(0.5176471, 0.47843137, 0.45882353, 0.3019608)
 
@@ -156,8 +178,9 @@ debug_color = Color(0.5176471, 0.47843137, 0.45882353, 0.3019608)
 position = Vector2(-0.12499881, -1.2950239)
 scale = Vector2(0.452, 0.449)
 sprite_frames = SubResource("SpriteFrames_ie5d1")
-animation = &"Idle"
+animation = &"Dash"
 autoplay = "Idle"
+frame_progress = 0.9213649
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1867738959 node_paths=PackedStringArray("shadow_character", "boy_character")]
 offset = Vector2(0, -150)
