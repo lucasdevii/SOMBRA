@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ofxwr06iykfw"
-path="res://.godot/imported/Sprite Sheet de Sombra Caminhante.png-800a515e662ab5109450635c58b609a7.ctex"
+uid="uid://e315s02pjbn3"
+path="res://.godot/imported/andando 2.png-f2e3c3cb29578f397d7b37a5bd896ffa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Player/Sombra/Walk/Sprite Sheet de Sombra Caminhante.png"
-dest_files=["res://.godot/imported/Sprite Sheet de Sombra Caminhante.png-800a515e662ab5109450635c58b609a7.ctex"]
+source_file="res://Sprites/Characters/Player/Sombra/Walk/andando 2.png"
+dest_files=["res://.godot/imported/andando 2.png-f2e3c3cb29578f397d7b37a5bd896ffa.ctex"]
 
 [params]
 

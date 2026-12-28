@@ -71,8 +71,8 @@ func _play_animation(animation_name: StringName) -> void:
 	# ao andar. Remover isto quando os sprites forem padronizados na mesma
 	# resolucao (ai Idle e Walk voltam a usar uma escala so).
 	if animation_name == &"Walk":
-		sprite.scale = Vector2(0.187, 0.187)
+		sprite.scale = Vector2(0.570, 0.570)
 	else:
-		sprite.scale = Vector2(0.447, 0.444)
+		sprite.scale = Vector2(0.444, 0.444)
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
