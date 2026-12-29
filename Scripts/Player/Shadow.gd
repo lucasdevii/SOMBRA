@@ -118,7 +118,7 @@ func _play_animation(animation_name: StringName) -> void:
 		sprite.scale = Vector2(0.570, 0.570)
 	elif animation_name == &"Jump":
 		# TEMPORARIO: idem ao Walk, frames do Jump sao maiores que o Idle.
-		sprite.scale = Vector2(0.574, 0.574)
+		sprite.scale = Vector2(0.545, 0.545)
 	elif animation_name == &"Dash":
 		# TEMPORARIO: idem ao Walk, frames do Dash sao maiores que o Idle.
 		sprite.scale = Vector2(0.284, 0.284)
