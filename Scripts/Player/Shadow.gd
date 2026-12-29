@@ -13,7 +13,7 @@ var is_dashing := false
 var dash_timer := 0.0
 
 @export var speed: int = 130
-@export var jump_force: int = -300
+@export var jump_force: int = -350
 @export var sprint_add: int = 130
 
 var facing_direction: int = 1
@@ -45,7 +45,6 @@ func _physics_process(delta: float) -> void:
 		_handle_animation()
 
 	move_and_slide()
-
 
 
 func _is_controlled() -> bool:
@@ -118,9 +117,10 @@ func _play_animation(animation_name: StringName) -> void:
 	# dentro do quadro, entao o sprite sobe/desce um pouco por animacao para
 	# os pes ficarem sempre na linha do chao (base da colisao), sem afundar
 	# na terra ao aterrissar ou ao ativar a sombra.
+	
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
-		sprite.position.y = -2.3
+		sprite.position.y = -0.5
 	elif animation_name == &"Jump":
 		# TEMPORARIO: idem ao Walk, frames do Jump sao maiores que o Idle.
 		sprite.scale = Vector2(0.545, 0.545)
@@ -131,6 +131,6 @@ func _play_animation(animation_name: StringName) -> void:
 		sprite.position.y = -1.1
 	else:
 		sprite.scale = Vector2(0.444, 0.444)
-		sprite.position.y = -4.8
+		sprite.position.y = -1
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
