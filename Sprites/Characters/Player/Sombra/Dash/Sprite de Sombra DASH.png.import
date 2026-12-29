@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1eegkymvvj1i"
-path="res://.godot/imported/dash 4.png-2cd804785f0881da314c31356db6116d.ctex"
+uid="uid://bxos3u7iauqus"
+path="res://.godot/imported/Sprite de Sombra DASH.png-4dce43472656cc3000603153df200363.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Characters/Player/Sombra/Dash/dash 4.png"
-dest_files=["res://.godot/imported/dash 4.png-2cd804785f0881da314c31356db6116d.ctex"]
+source_file="res://Sprites/Characters/Player/Sombra/Dash/Sprite de Sombra DASH.png"
+dest_files=["res://.godot/imported/Sprite de Sombra DASH.png-4dce43472656cc3000603153df200363.ctex"]
 
 [params]
 

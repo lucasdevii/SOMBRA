@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export_category("Movement")
 @export_category("Dash")
 
-@export var dash_speed: float = 450.0
+@export var dash_speed: float = 500.0
 @export var dash_duration: float = 0.2
 
 var dash_direction: int = 1
