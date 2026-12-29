@@ -128,7 +128,7 @@ func _play_animation(animation_name: StringName) -> void:
 	elif animation_name == &"Dash":
 		# TEMPORARIO: idem ao Walk, frames do Dash sao maiores que o Idle.
 		sprite.scale = Vector2(1.090, 1.090)
-		sprite.position.y = -14.7
+		sprite.position.y = -6.5
 	else:
 		# TEMPORARIO: idem ao Walk, frames do Idle sao maiores que o sprite antigo.
 		sprite.scale = Vector2(0.541, 0.541)
