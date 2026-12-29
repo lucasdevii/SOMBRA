@@ -34,10 +34,6 @@ image = SubResource("Image_g6k5w")
 atlas = SubResource("ImageTexture_boyjump")
 region = Rect2(42, 0, 42, 108)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_boyjump2"]
-atlas = SubResource("ImageTexture_boyjump")
-region = Rect2(84, 0, 42, 108)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_boyjump3"]
 atlas = SubResource("ImageTexture_boyjump")
 region = Rect2(126, 0, 42, 108)
@@ -61,6 +57,10 @@ region = Rect2(294, 0, 42, 108)
 [sub_resource type="AtlasTexture" id="AtlasTexture_boyjump8"]
 atlas = SubResource("ImageTexture_boyjump")
 region = Rect2(336, 0, 42, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boyjump2"]
+atlas = SubResource("ImageTexture_boyjump")
+region = Rect2(84, 0, 42, 108)
 
 [sub_resource type="Image" id="Image_tn73o"]
 data = {
@@ -105,9 +105,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_boyjump1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_boyjump2")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_boyjump3")
 }, {
 "duration": 1.0,
@@ -124,10 +121,27 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_boyjump8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boyjump6")
 }],
 "loop": 0,
 "name": &"Jump",
 "speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boyjump3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boyjump2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boyjump1")
+}],
+"loop": 1,
+"name": &"Landing",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -493,7 +507,7 @@ debug_color = Color(0.81960785, 0.73333335, 1, 0.18039216)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayablesCharacters/BoyCharacter" unique_id=463147356]
 position = Vector2(0, 0.825)
 sprite_frames = SubResource("SpriteFrames_f1574")
-animation = &"Jump"
+animation = &"Landing"
 autoplay = "Idle"
 
 [node name="ShadowCharacter2D" type="CharacterBody2D" parent="PlayablesCharacters" unique_id=1543672266]
