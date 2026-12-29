@@ -114,15 +114,23 @@ func _play_animation(animation_name: StringName) -> void:
 	# Idle, entao a escala diminui durante o Walk para a sombra nao crescer
 	# ao andar. Remover isto quando os sprites forem padronizados na mesma
 	# resolucao (ai Idle e Walk voltam a usar uma escala so).
+	# TEMPORARIO (posicao Y): cada animacao tem os pes numa altura diferente
+	# dentro do quadro, entao o sprite sobe/desce um pouco por animacao para
+	# os pes ficarem sempre na linha do chao (base da colisao), sem afundar
+	# na terra ao aterrissar ou ao ativar a sombra.
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
+		sprite.position.y = -2.3
 	elif animation_name == &"Jump":
 		# TEMPORARIO: idem ao Walk, frames do Jump sao maiores que o Idle.
 		sprite.scale = Vector2(0.545, 0.545)
+		sprite.position.y = -14.7
 	elif animation_name == &"Dash":
 		# TEMPORARIO: idem ao Walk, frames do Dash sao maiores que o Idle.
 		sprite.scale = Vector2(0.284, 0.284)
+		sprite.position.y = -1.1
 	else:
 		sprite.scale = Vector2(0.444, 0.444)
+		sprite.position.y = -4.8
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
