@@ -72,14 +72,14 @@ func _handle_sprite_direction() -> void:
 
 func _handle_animation() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if jump_preparing:
-		_play_animation(&"Jump")
-		sprite.speed_scale = 1.0
-	elif not is_on_floor():
+	# velocity.y < 0 cobre o frame em que ele acabou de sair do chao mas
+	# is_on_floor() ainda e true; sem isso a animacao passava por Idle
+	# nesse frame e o Jump recomecava do zero no ar, repetindo a preparacao.
+	if jump_preparing or not is_on_floor() or velocity.y < 0:
 		_play_animation(&"Jump")
 		# Depois da preparacao sobram 9 quadros; um pouco mais lentos para
 		# a animacao acompanhar o tempo no ar ate o pouso.
-		sprite.speed_scale = 0.75
+		sprite.speed_scale = 1.0 if jump_preparing else 0.75
 	elif direction != 0:
 		_play_animation(&"Walk")
 		sprite.speed_scale = 1.6 if Input.is_action_pressed("move_run") else 1.0
