@@ -55,7 +55,10 @@ func _handle_sprite_direction() -> void:
 
 func _handle_animation() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction != 0:
+	if not is_on_floor():
+		_play_animation(&"Jump")
+		sprite.speed_scale = 1.0
+	elif direction != 0:
 		_play_animation(&"Walk")
 		sprite.speed_scale = 1.6 if Input.is_action_pressed("move_run") else 1.0
 	else:
