@@ -18,11 +18,27 @@ var dash_timer := 0.0
 
 var facing_direction: int = 1
 
+# Preparacao do pulo: os 4 primeiros quadros da animacao Jump (agachando)
+# a 20 FPS; ela so sai do chao quando essa parte termina, igual ao boy.
+const JUMP_PREP_TIME: float = 0.2
+var jump_preparing: bool = false
+var jump_prep_timer: float = 0.0
+
+# Landing: ao cair no chao (pulando ou de um lugar alto) ela toca a
+# animacao Landing (3 ultimos quadros da sheet de pulo) e fica sem se
+# mover ate terminar. 3 quadros a 15 FPS = 0.2s.
+const LANDING_TIME: float = 0.2
+var landing: bool = false
+var landing_timer: float = 0.0
+var was_airborne: bool = false
+
 
 func _physics_process(delta: float) -> void:
 	Global.apply_gravity(self, delta)
 
 	if not _is_controlled():
+		jump_preparing = false
+		landing = false
 		velocity.x = 0
 		visible = false
 		_play_animation(&"Idle")
@@ -37,7 +53,8 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		_process_dash(delta)
 	else:
-		_handle_jump()
+		_handle_landing(delta)
+		_handle_jump(delta)
 		_handle_movement()
 		_handle_dash()
 
@@ -45,18 +62,47 @@ func _physics_process(delta: float) -> void:
 		_handle_animation()
 
 	move_and_slide()
+	_check_landing()
 
 
 func _is_controlled() -> bool:
 	return CharactersStates.get_current_character() == Global.playableCharacters.SHADOW
 
 
-func _handle_jump() -> void:
-	if Input.is_action_just_pressed("move_jump") and is_on_floor():
-		velocity.y = jump_force
+func _handle_landing(delta: float) -> void:
+	if landing:
+		landing_timer -= delta
+		if landing_timer <= 0.0:
+			landing = false
+
+
+func _check_landing() -> void:
+	if not is_on_floor():
+		was_airborne = true
+	elif was_airborne:
+		was_airborne = false
+		if _is_controlled() and not jump_preparing and not is_dashing:
+			landing = true
+			landing_timer = LANDING_TIME
+			_play_animation(&"Landing")
+
+
+func _handle_jump(delta: float) -> void:
+	if jump_preparing:
+		jump_prep_timer -= delta
+		if jump_prep_timer <= 0.0:
+			jump_preparing = false
+			velocity.y = jump_force
+	elif Input.is_action_just_pressed("move_jump") and is_on_floor() and not landing:
+		jump_preparing = true
+		jump_prep_timer = JUMP_PREP_TIME
+		_play_animation(&"Jump")
 
 
 func _handle_movement() -> void:
+	if jump_preparing or landing:
+		velocity.x = 0
+		return
 	var direction := Input.get_axis("ui_left", "ui_right")
 	var current_speed := speed
 
@@ -66,7 +112,7 @@ func _handle_movement() -> void:
 	velocity.x = direction * current_speed
 
 func _handle_dash() -> void:
-	if Input.is_action_just_pressed("move_dash"):
+	if Input.is_action_just_pressed("move_dash") and not jump_preparing and not landing:
 		is_dashing = true
 		dash_timer = dash_duration
 
@@ -97,9 +143,14 @@ func _handle_sprite_direction() -> void:
 
 func _handle_animation() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if not is_on_floor():
-		_play_animation(&"Jump")
+	if landing:
+		_play_animation(&"Landing")
 		sprite.speed_scale = 1.0
+	elif jump_preparing or not is_on_floor() or velocity.y < 0:
+		_play_animation(&"Jump")
+		# Depois da preparacao os quadros restantes tocam um pouco mais
+		# lentos para acompanhar o tempo no ar ate o pouso.
+		sprite.speed_scale = 1.0 if jump_preparing else 0.6
 	elif direction != 0:
 		_play_animation(&"Walk")
 		sprite.speed_scale = 1.6 if Input.is_action_pressed("move_run") else 1.0
@@ -121,9 +172,9 @@ func _play_animation(animation_name: StringName) -> void:
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
 		sprite.position.y = -0.5
-	elif animation_name == &"Jump":
-		# TEMPORARIO: idem ao Walk, frames do Jump sao maiores que o Idle.
-		sprite.scale = Vector2(0.545, 0.545)
+	elif animation_name == &"Jump" or animation_name == &"Landing":
+		# TEMPORARIO: idem ao Walk, frames do Jump/Landing sao maiores que o Idle.
+		sprite.scale = Vector2(1.090, 1.090)
 		sprite.position.y = -14.7
 	elif animation_name == &"Dash":
 		# TEMPORARIO: idem ao Walk, frames do Dash sao maiores que o Idle.
