@@ -183,6 +183,6 @@ func _play_animation(animation_name: StringName) -> void:
 	else:
 		# TEMPORARIO: idem ao Walk, frames do Idle sao maiores que o sprite antigo.
 		sprite.scale = Vector2(1.082, 1.082)
-		sprite.position.y = -10.4
+		sprite.position.y = -14.2
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
