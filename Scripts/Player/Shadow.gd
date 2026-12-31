@@ -34,9 +34,15 @@ var was_airborne: bool = false
 
 # Ataque leve (botao esquerdo do mouse): 12 quadros a 24 FPS = 0.5s,
 # sem se mover durante o ataque.
+# Combo: clicar de novo durante o primeiro ataque guarda o clique
+# (combo_queued) e, quando o primeiro termina, o segundo ataque
+# (13 quadros a 24 FPS) comeca na sequencia, sem voltar pro Idle.
 const ATTACK_TIME: float = 0.5
+const ATTACK2_TIME: float = 13.0 / 24.0
 var attacking: bool = false
 var attack_timer: float = 0.0
+var attack_stage: int = 0 # 0 = sem ataque, 1 = primeiro, 2 = segundo do combo
+var combo_queued: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -46,6 +52,8 @@ func _physics_process(delta: float) -> void:
 		jump_preparing = false
 		landing = false
 		attacking = false
+		attack_stage = 0
+		combo_queued = false
 		velocity.x = 0
 		visible = false
 		_play_animation(&"Idle")
@@ -97,11 +105,24 @@ func _check_landing() -> void:
 
 func _handle_attack(delta: float) -> void:
 	if attacking:
+		# Clique durante o primeiro ataque: guarda pra emendar o segundo.
+		if attack_stage == 1 and Input.is_action_just_pressed("attack_light"):
+			combo_queued = true
 		attack_timer -= delta
 		if attack_timer <= 0.0:
-			attacking = false
+			if attack_stage == 1 and combo_queued:
+				combo_queued = false
+				attack_stage = 2
+				attack_timer = ATTACK2_TIME
+				_play_animation(&"Attack2")
+			else:
+				attacking = false
+				attack_stage = 0
+				combo_queued = false
 	elif Input.is_action_just_pressed("attack_light") and is_on_floor() and not landing and not jump_preparing:
 		attacking = true
+		attack_stage = 1
+		combo_queued = false
 		attack_timer = ATTACK_TIME
 		_play_animation(&"Attack")
 
@@ -163,7 +184,7 @@ func _handle_sprite_direction() -> void:
 func _handle_animation() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if attacking:
-		_play_animation(&"Attack")
+		_play_animation(&"Attack" if attack_stage == 1 else &"Attack2")
 		sprite.speed_scale = 1.0
 	elif landing:
 		_play_animation(&"Landing")
@@ -194,7 +215,7 @@ func _play_animation(animation_name: StringName) -> void:
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
 		sprite.position.y = -0.5
-	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack":
+	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack" or animation_name == &"Attack2":
 		# TEMPORARIO: idem ao Walk, frames do Jump/Landing sao maiores que o Idle.
 		sprite.scale = Vector2(1.090, 1.090)
 		sprite.position.y = -14.7
