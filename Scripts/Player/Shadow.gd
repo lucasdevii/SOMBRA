@@ -32,6 +32,12 @@ var landing: bool = false
 var landing_timer: float = 0.0
 var was_airborne: bool = false
 
+# Ataque leve (botao esquerdo do mouse): 12 quadros a 24 FPS = 0.5s,
+# sem se mover durante o ataque.
+const ATTACK_TIME: float = 0.5
+var attacking: bool = false
+var attack_timer: float = 0.0
+
 
 func _physics_process(delta: float) -> void:
 	Global.apply_gravity(self, delta)
@@ -39,6 +45,7 @@ func _physics_process(delta: float) -> void:
 	if not _is_controlled():
 		jump_preparing = false
 		landing = false
+		attacking = false
 		velocity.x = 0
 		visible = false
 		_play_animation(&"Idle")
@@ -54,6 +61,7 @@ func _physics_process(delta: float) -> void:
 		_process_dash(delta)
 	else:
 		_handle_landing(delta)
+		_handle_attack(delta)
 		_handle_jump(delta)
 		_handle_movement()
 		_handle_dash()
@@ -87,20 +95,31 @@ func _check_landing() -> void:
 			_play_animation(&"Landing")
 
 
+func _handle_attack(delta: float) -> void:
+	if attacking:
+		attack_timer -= delta
+		if attack_timer <= 0.0:
+			attacking = false
+	elif Input.is_action_just_pressed("attack_light") and is_on_floor() and not landing and not jump_preparing:
+		attacking = true
+		attack_timer = ATTACK_TIME
+		_play_animation(&"Attack")
+
+
 func _handle_jump(delta: float) -> void:
 	if jump_preparing:
 		jump_prep_timer -= delta
 		if jump_prep_timer <= 0.0:
 			jump_preparing = false
 			velocity.y = jump_force
-	elif Input.is_action_just_pressed("move_jump") and is_on_floor() and not landing:
+	elif Input.is_action_just_pressed("move_jump") and is_on_floor() and not landing and not attacking:
 		jump_preparing = true
 		jump_prep_timer = JUMP_PREP_TIME
 		_play_animation(&"Jump")
 
 
 func _handle_movement() -> void:
-	if jump_preparing or landing:
+	if jump_preparing or landing or attacking:
 		velocity.x = 0
 		return
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -112,7 +131,7 @@ func _handle_movement() -> void:
 	velocity.x = direction * current_speed
 
 func _handle_dash() -> void:
-	if Input.is_action_just_pressed("move_dash") and not jump_preparing and not landing:
+	if Input.is_action_just_pressed("move_dash") and not jump_preparing and not landing and not attacking:
 		is_dashing = true
 		dash_timer = dash_duration
 
@@ -143,7 +162,10 @@ func _handle_sprite_direction() -> void:
 
 func _handle_animation() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if landing:
+	if attacking:
+		_play_animation(&"Attack")
+		sprite.speed_scale = 1.0
+	elif landing:
 		_play_animation(&"Landing")
 		sprite.speed_scale = 1.0
 	elif jump_preparing or not is_on_floor() or velocity.y < 0:
@@ -172,7 +194,7 @@ func _play_animation(animation_name: StringName) -> void:
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
 		sprite.position.y = -0.5
-	elif animation_name == &"Jump" or animation_name == &"Landing":
+	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack":
 		# TEMPORARIO: idem ao Walk, frames do Jump/Landing sao maiores que o Idle.
 		sprite.scale = Vector2(1.090, 1.090)
 		sprite.position.y = -14.7
