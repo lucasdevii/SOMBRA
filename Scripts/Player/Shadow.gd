@@ -272,7 +272,7 @@ func _play_animation(animation_name: StringName) -> void:
 		sprite.position.y = -0.5
 	elif animation_name == &"Attack3":
 		# TEMPORARIO: idem ao Walk, frames do Attack3 sao maiores que o Idle.
-		sprite.scale = Vector2(1.954, 1.954)
+		sprite.scale = Vector2(0.977, 0.977)
 		sprite.position.y = -9.4
 	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack" or animation_name == &"Attack2":
 		# TEMPORARIO: idem ao Walk, frames do Jump/Landing sao maiores que o Idle.
