@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D2
+@onready var hitbox: Area2D = $Hitbox
 
 @export_category("Movement")
 @export_category("Dash")
@@ -44,6 +45,22 @@ var attack_timer: float = 0.0
 var attack_stage: int = 0 # 0 = sem ataque, 1 = primeiro, 2 = segundo do combo
 var combo_queued: bool = false
 
+# Hitbox do combo: so fica ativa nos quadros em que o golpe esta
+# estendido (frame data medido nas sheets a 24 FPS).
+# Attack: quadros 6-8 -> 5/24s ate 8/24s apos o clique.
+# Attack2: quadros 8-10 (o arco) -> 7/24s ate 10/24s.
+const ATTACK_ACTIVE_START: float = 5.0 / 24.0
+const ATTACK_ACTIVE_END: float = 8.0 / 24.0
+const ATTACK2_ACTIVE_START: float = 7.0 / 24.0
+const ATTACK2_ACTIVE_END: float = 10.0 / 24.0
+var attack_elapsed: float = 0.0
+var hit_this_stage: bool = false
+
+
+func _ready() -> void:
+	hitbox.monitoring = false
+	hitbox.area_entered.connect(_on_hitbox_area_entered)
+
 
 func _physics_process(delta: float) -> void:
 	Global.apply_gravity(self, delta)
@@ -54,6 +71,7 @@ func _physics_process(delta: float) -> void:
 		attacking = false
 		attack_stage = 0
 		combo_queued = false
+		hitbox.monitoring = false
 		velocity.x = 0
 		visible = false
 		_play_animation(&"Idle")
@@ -109,22 +127,48 @@ func _handle_attack(delta: float) -> void:
 		if attack_stage == 1 and Input.is_action_just_pressed("attack_light"):
 			combo_queued = true
 		attack_timer -= delta
+		attack_elapsed += delta
+		_update_hitbox()
 		if attack_timer <= 0.0:
 			if attack_stage == 1 and combo_queued:
 				combo_queued = false
 				attack_stage = 2
 				attack_timer = ATTACK2_TIME
+				attack_elapsed = 0.0
+				hit_this_stage = false
 				_play_animation(&"Attack2")
 			else:
 				attacking = false
 				attack_stage = 0
 				combo_queued = false
+				hitbox.monitoring = false
 	elif Input.is_action_just_pressed("attack_light") and is_on_floor() and not landing and not jump_preparing:
 		attacking = true
 		attack_stage = 1
 		combo_queued = false
 		attack_timer = ATTACK_TIME
+		attack_elapsed = 0.0
+		hit_this_stage = false
 		_play_animation(&"Attack")
+
+
+## Liga a hitbox so nos quadros ativos do golpe atual, na frente dela.
+func _update_hitbox() -> void:
+	var active := false
+	if attack_stage == 1:
+		active = attack_elapsed >= ATTACK_ACTIVE_START and attack_elapsed < ATTACK_ACTIVE_END
+	elif attack_stage == 2:
+		active = attack_elapsed >= ATTACK2_ACTIVE_START and attack_elapsed < ATTACK2_ACTIVE_END
+	hitbox.position.x = facing_direction * 32.0
+	hitbox.monitoring = active
+
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if hit_this_stage:
+		return
+	if area.has_method("take_hit"):
+		hit_this_stage = true
+		area.take_hit(attack_stage, facing_direction)
 
 
 func _handle_jump(delta: float) -> void:

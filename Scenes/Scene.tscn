@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://by8im3kfldkhq" path="res://Scripts/Player/CharactersControl.gd" id="2_qswnl"]
 [ext_resource type="Texture2D" uid="uid://b8ujju38lgs7d" path="res://Sprites/Characters/Player/Boy/Prota 1 frame idle.png" id="2_s3lxa"]
 [ext_resource type="Script" uid="uid://co65f70aqqf6h" path="res://Scripts/Player/Shadow.gd" id="4_qswnl"]
+[ext_resource type="Script" path="res://Scripts/TrainingDummy.gd" id="10_dummy"]
 [ext_resource type="Texture2D" uid="uid://cmtbbc5kq4atl" path="res://Sprites/Characters/Player/Sombra/Walk/andado 1.png" id="7_tn73o"]
 [ext_resource type="Texture2D" uid="uid://e315s02pjbn3" path="res://Sprites/Characters/Player/Sombra/Walk/andando 2.png" id="8_347al"]
 [ext_resource type="Texture2D" uid="uid://d38suw4rbfebf" path="res://Sprites/Characters/Player/Sombra/Walk/andando 3.png" id="9_xxbjm"]
@@ -712,6 +713,12 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(48, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(36, 145)
+
 [node name="Node2D" type="Node2D" unique_id=1132326129]
 
 [node name="WorldComposition" type="Node2D" parent="." unique_id=1152492869]
@@ -769,9 +776,42 @@ sprite_frames = SubResource("SpriteFrames_ie5d1")
 animation = &"Idle"
 autoplay = "Idle"
 
+[node name="Hitbox" type="Area2D" parent="PlayablesCharacters/ShadowCharacter2D"]
+position = Vector2(32, -10)
+collision_layer = 4
+collision_mask = 8
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayablesCharacters/ShadowCharacter2D/Hitbox"]
+shape = SubResource("RectangleShape2D_hitbox")
+debug_color = Color(1, 0.2, 0.2, 0.4)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1867738959 node_paths=PackedStringArray("shadow_character", "boy_character")]
 offset = Vector2(0, -150)
 zoom = Vector2(1.09, 1.09)
 script = ExtResource("1_1o454")
 shadow_character = NodePath("../PlayablesCharacters/ShadowCharacter2D")
 boy_character = NodePath("../PlayablesCharacters/BoyCharacter")
+
+[node name="TrainingDummy" type="Area2D" parent="."]
+position = Vector2(230, 313.295)
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("10_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrainingDummy"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_dummy")
+debug_color = Color(0.2, 1, 0.2, 0.3)
+
+[node name="Body" type="Polygon2D" parent="TrainingDummy"]
+color = Color(0.45, 0.35, 0.25, 1)
+polygon = PackedVector2Array(-8, 50, 8, 50, 8, 10, 18, 10, 18, -30, 10, -30, 10, -70, 14, -70, 14, -95, -14, -95, -14, -70, -10, -70, -10, -30, -18, -30, -18, 10, -8, 10)
+
+[node name="Label" type="Label" parent="TrainingDummy"]
+offset_left = -45.0
+offset_top = -130.0
+offset_right = 45.0
+offset_bottom = -105.0
+horizontal_alignment = 1
+text = "Acertos: 0"
