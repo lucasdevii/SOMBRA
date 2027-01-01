@@ -40,9 +40,10 @@ var was_airborne: bool = false
 # (13 quadros a 24 FPS) comeca na sequencia, sem voltar pro Idle.
 const ATTACK_TIME: float = 0.5
 const ATTACK2_TIME: float = 13.0 / 24.0
+const ATTACK3_TIME: float = 20.0 / 24.0
 var attacking: bool = false
 var attack_timer: float = 0.0
-var attack_stage: int = 0 # 0 = sem ataque, 1 = primeiro, 2 = segundo do combo
+var attack_stage: int = 0 # 0 = sem ataque, 1/2/3 = golpe atual do combo
 var combo_queued: bool = false
 
 # Hitbox do combo: so fica ativa nos quadros em que o golpe esta
@@ -53,6 +54,10 @@ const ATTACK_ACTIVE_START: float = 5.0 / 24.0
 const ATTACK_ACTIVE_END: float = 8.0 / 24.0
 const ATTACK2_ACTIVE_START: float = 7.0 / 24.0
 const ATTACK2_ACTIVE_END: float = 10.0 / 24.0
+# Attack3 (broca): quadros 9-13, com um dash curto pra frente nessa janela.
+const ATTACK3_ACTIVE_START: float = 8.0 / 24.0
+const ATTACK3_ACTIVE_END: float = 13.0 / 24.0
+const ATTACK3_DASH_SPEED: float = 260.0
 var attack_elapsed: float = 0.0
 var hit_this_stage: bool = false
 
@@ -123,20 +128,20 @@ func _check_landing() -> void:
 
 func _handle_attack(delta: float) -> void:
 	if attacking:
-		# Clique durante o primeiro ataque: guarda pra emendar o segundo.
-		if attack_stage == 1 and Input.is_action_just_pressed("attack_light"):
+		# Clique durante um golpe: guarda pra emendar o proximo do combo.
+		if attack_stage < 3 and Input.is_action_just_pressed("attack_light"):
 			combo_queued = true
 		attack_timer -= delta
 		attack_elapsed += delta
 		_update_hitbox()
 		if attack_timer <= 0.0:
-			if attack_stage == 1 and combo_queued:
+			if attack_stage < 3 and combo_queued:
 				combo_queued = false
-				attack_stage = 2
-				attack_timer = ATTACK2_TIME
+				attack_stage += 1
+				attack_timer = ATTACK2_TIME if attack_stage == 2 else ATTACK3_TIME
 				attack_elapsed = 0.0
 				hit_this_stage = false
-				_play_animation(&"Attack2")
+				_play_animation(&"Attack2" if attack_stage == 2 else &"Attack3")
 			else:
 				attacking = false
 				attack_stage = 0
@@ -159,7 +164,9 @@ func _update_hitbox() -> void:
 		active = attack_elapsed >= ATTACK_ACTIVE_START and attack_elapsed < ATTACK_ACTIVE_END
 	elif attack_stage == 2:
 		active = attack_elapsed >= ATTACK2_ACTIVE_START and attack_elapsed < ATTACK2_ACTIVE_END
-	hitbox.position.x = facing_direction * 32.0
+	elif attack_stage == 3:
+		active = attack_elapsed >= ATTACK3_ACTIVE_START and attack_elapsed < ATTACK3_ACTIVE_END
+	hitbox.position.x = facing_direction * (45.0 if attack_stage == 3 else 32.0)
 	hitbox.monitoring = active
 
 
@@ -184,6 +191,10 @@ func _handle_jump(delta: float) -> void:
 
 
 func _handle_movement() -> void:
+	if attacking and attack_stage == 3 and attack_elapsed >= ATTACK3_ACTIVE_START and attack_elapsed < ATTACK3_ACTIVE_END:
+		# Dash curto pra frente enquanto a broca esta estendida.
+		velocity.x = facing_direction * ATTACK3_DASH_SPEED
+		return
 	if jump_preparing or landing or attacking:
 		velocity.x = 0
 		return
@@ -228,7 +239,7 @@ func _handle_sprite_direction() -> void:
 func _handle_animation() -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if attacking:
-		_play_animation(&"Attack" if attack_stage == 1 else &"Attack2")
+		_play_animation([&"Attack", &"Attack2", &"Attack3"][attack_stage - 1])
 		sprite.speed_scale = 1.0
 	elif landing:
 		_play_animation(&"Landing")
@@ -259,6 +270,10 @@ func _play_animation(animation_name: StringName) -> void:
 	if animation_name == &"Walk":
 		sprite.scale = Vector2(0.570, 0.570)
 		sprite.position.y = -0.5
+	elif animation_name == &"Attack3":
+		# TEMPORARIO: idem ao Walk, frames do Attack3 sao maiores que o Idle.
+		sprite.scale = Vector2(1.954, 1.954)
+		sprite.position.y = -9.4
 	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack" or animation_name == &"Attack2":
 		# TEMPORARIO: idem ao Walk, frames do Jump/Landing sao maiores que o Idle.
 		sprite.scale = Vector2(1.090, 1.090)
