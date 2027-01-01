@@ -272,15 +272,19 @@ func _play_animation(animation_name: StringName) -> void:
 		sprite.position.y = -0.5
 	elif animation_name == &"Attack3":
 		# TEMPORARIO: idem ao Walk, frames do Attack3 sao maiores que o Idle.
-		sprite.scale = Vector2(0.977, 0.977)
+		sprite.scale = Vector2(1.563, 1.563)
 		sprite.position.y = -9.4
-	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack" or animation_name == &"Attack2":
+	elif animation_name == &"Attack":
+		# TEMPORARIO: idem ao Walk, sheet do Attack embutida menor.
+		sprite.scale = Vector2(1.453, 1.453)
+		sprite.position.y = -14.7
+	elif animation_name == &"Jump" or animation_name == &"Landing" or animation_name == &"Attack2":
 		# TEMPORARIO: idem ao Walk, frames do Jump/Landing sao maiores que o Idle.
 		sprite.scale = Vector2(1.090, 1.090)
 		sprite.position.y = -14.7
 	elif animation_name == &"Dash":
-		# TEMPORARIO: idem ao Walk, frames do Dash sao maiores que o Idle.
-		sprite.scale = Vector2(1.090, 1.090)
+		# TEMPORARIO: idem ao Walk, sheet do Dash embutida menor.
+		sprite.scale = Vector2(1.453, 1.453)
 		sprite.position.y = -6.5
 	else:
 		# TEMPORARIO: idem ao Walk, frames do Idle sao maiores que o sprite antigo.
