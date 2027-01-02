@@ -40,7 +40,7 @@ var was_airborne: bool = false
 # (13 quadros a 24 FPS) comeca na sequencia, sem voltar pro Idle.
 const ATTACK_TIME: float = 0.5
 const ATTACK2_TIME: float = 13.0 / 24.0
-const ATTACK3_TIME: float = 20.0 / 24.0
+const ATTACK3_TIME: float = 13.0 / 24.0
 var attacking: bool = false
 var attack_timer: float = 0.0
 var attack_stage: int = 0 # 0 = sem ataque, 1/2/3 = golpe atual do combo
@@ -54,9 +54,9 @@ const ATTACK_ACTIVE_START: float = 5.0 / 24.0
 const ATTACK_ACTIVE_END: float = 8.0 / 24.0
 const ATTACK2_ACTIVE_START: float = 7.0 / 24.0
 const ATTACK2_ACTIVE_END: float = 10.0 / 24.0
-# Attack3 (broca): quadros 9-13, com um dash curto pra frente nessa janela.
-const ATTACK3_ACTIVE_START: float = 8.0 / 24.0
-const ATTACK3_ACTIVE_END: float = 13.0 / 24.0
+# Attack3 (broca): quadros 6-10, com um dash curto pra frente nessa janela.
+const ATTACK3_ACTIVE_START: float = 5.0 / 24.0
+const ATTACK3_ACTIVE_END: float = 10.0 / 24.0
 const ATTACK3_DASH_SPEED: float = 260.0
 var attack_elapsed: float = 0.0
 var hit_this_stage: bool = false
@@ -272,8 +272,8 @@ func _play_animation(animation_name: StringName) -> void:
 		sprite.position.y = -0.5
 	elif animation_name == &"Attack3":
 		# TEMPORARIO: idem ao Walk, frames do Attack3 sao maiores que o Idle.
-		sprite.scale = Vector2(1.563, 1.563)
-		sprite.position.y = -9.4
+		sprite.scale = Vector2(1.088, 1.088)
+		sprite.position.y = -4.2
 	elif animation_name == &"Attack":
 		# TEMPORARIO: idem ao Walk, sheet do Attack embutida menor.
 		sprite.scale = Vector2(1.453, 1.453)
